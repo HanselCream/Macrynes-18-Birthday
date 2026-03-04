@@ -1,0 +1,311 @@
+/* ✅ STEP 1: ALL IMPORTS AT THE VERY TOP */
+@import url('https://fonts.googleapis.com/css2?family=Russo+One&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lobster&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Fredoka+One&display=swap');
+
+/* ✅ STEP 2: TAILWIND DIRECTIVES AFTER IMPORTS */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ✅ STEP 3: EVERYTHING ELSE AFTER THAT */
+@layer base {
+  :root {
+    --background: 270 50% 8%;
+    --foreground: 300 100% 95%;
+
+    --card: 270 40% 12%;
+    --card-foreground: 300 100% 95%;
+
+    --popover: 270 40% 12%;
+    --popover-foreground: 300 100% 95%;
+
+    --primary: 330 100% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 100% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 270 30% 18%;
+    --muted-foreground: 270 20% 65%;
+
+    --accent: 270 80% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 270 30% 25%;
+    --input: 270 30% 20%;
+    --ring: 330 100% 60%;
+
+    --radius: 0.75rem;
+
+    --neon-pink: 330 100% 60%;
+    --neon-blue: 200 100% 50%;
+    --neon-purple: 270 80% 55%;
+    --gold: 45 100% 55%;
+    --glitter: 270 60% 75%;
+
+    --sidebar-background: 270 50% 8%;
+    --sidebar-foreground: 300 100% 95%;
+    --sidebar-primary: 330 100% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 270 80% 55%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 270 30% 25%;
+    --sidebar-ring: 330 100% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Russo One', sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Russo One', sans-serif;
+  }
+
+  .font-body {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .text-gradient-neon {
+    background: linear-gradient(135deg, hsl(330 100% 60%), hsl(270 80% 55%), hsl(200 100% 50%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-chrome {
+    background: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(0 0% 80%) 40%, hsl(0 0% 60%) 50%, hsl(0 0% 80%) 60%, hsl(0 0% 100%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-disco-gradient {
+    background: linear-gradient(135deg, hsl(270 50% 8%) 0%, hsl(270 60% 15%) 30%, hsl(330 60% 15%) 60%, hsl(200 60% 12%) 100%);
+  }
+
+  .bg-neon-glow {
+    background: radial-gradient(ellipse at center, hsl(330 100% 60% / 0.15) 0%, transparent 70%);
+  }
+
+  .glow-pink {
+    box-shadow: 0 0 20px hsl(330 100% 60% / 0.5), 0 0 60px hsl(330 100% 60% / 0.2);
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 20px hsl(200 100% 50% / 0.5), 0 0 60px hsl(200 100% 50% / 0.2);
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 20px hsl(270 80% 55% / 0.5), 0 0 60px hsl(270 80% 55% / 0.2);
+  }
+
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.15), transparent);
+    animation: shimmer 3s infinite;
+  }
+
+  .sparkle-bg {
+    background-image: 
+      radial-gradient(2px 2px at 20% 30%, hsl(0 0% 100% / 0.4) 0%, transparent 100%),
+      radial-gradient(2px 2px at 40% 70%, hsl(330 100% 80% / 0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 20%, hsl(200 100% 80% / 0.4) 0%, transparent 100%),
+      radial-gradient(2px 2px at 80% 50%, hsl(270 80% 80% / 0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 10% 80%, hsl(0 0% 100% / 0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 10%, hsl(330 100% 80% / 0.4) 0%, transparent 100%);
+  }
+
+  .polaroid {
+    @apply bg-foreground/90 p-3 pb-12 shadow-xl;
+    transform: rotate(var(--rotate, 0deg));
+  }
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(-3deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes disco-light {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+/* Sparkle overlay animation - creates twinkling stars */
+.sparkle-overlay {
+  background: radial-gradient(circle at 20% 30%, white 2px, transparent 2px),
+              radial-gradient(circle at 80% 70%, white 2px, transparent 2px),
+              radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.9) 3px, transparent 3px),
+              radial-gradient(circle at 70% 20%, rgba(255, 255, 255, 0.9) 3px, transparent 3px),
+              radial-gradient(circle at 90% 40%, pink 2px, transparent 2px),
+              radial-gradient(circle at 10% 60%, gold 2px, transparent 2px),
+              radial-gradient(circle at 30% 20%, lightblue 2px, transparent 2px);
+  background-size: 250px 250px;
+  opacity: 0;
+  animation: sparkleTwinkle 3s infinite;
+  pointer-events: none;
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% { opacity: 0.1; }
+  25% { opacity: 0.6; }
+  50% { opacity: 1; }
+  75% { opacity: 0.4; }
+}
+
+/* Glitter overlay - dense, moving sparkles */
+.glitter-overlay {
+  background: radial-gradient(circle at 15% 25%, rgba(255, 215, 0, 0.5) 0px, transparent 3px),
+              radial-gradient(circle at 85% 55%, rgba(255, 105, 180, 0.5) 0px, transparent 4px),
+              radial-gradient(circle at 45% 75%, rgba(173, 216, 230, 0.5) 0px, transparent 3px),
+              radial-gradient(circle at 65% 35%, rgba(255, 255, 255, 0.7) 0px, transparent 4px),
+              radial-gradient(circle at 25% 85%, rgba(255, 255, 255, 0.4) 0px, transparent 3px),
+              radial-gradient(circle at 75% 15%, rgba(255, 182, 193, 0.5) 0px, transparent 4px);
+  background-size: 150px 150px;
+  animation: glitterMove 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes glitterMove {
+  0% { background-position: 0 0; opacity: 0.3; }
+  25% { background-position: 75px 75px; opacity: 0.7; }
+  50% { background-position: 150px 150px; opacity: 1; }
+  75% { background-position: 75px 75px; opacity: 0.7; }
+  100% { background-position: 0 0; opacity: 0.3; }
+}
+
+/* Floating disco balls/sparkles */
+.floating-sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: white;
+  box-shadow: 0 0 15px 3px rgba(255, 255, 255, 0.9);
+  animation: float 4s ease-in-out infinite;
+}
+
+.floating-sparkle:nth-child(2) { width: 8px; height: 8px; animation-delay: 1s; left: 30%; }
+.floating-sparkle:nth-child(3) { width: 5px; height: 5px; animation-delay: 2s; top: 60%; }
+.floating-sparkle:nth-child(4) { width: 10px; height: 10px; animation-delay: 0.5s; right: 20%; }
+.floating-sparkle:nth-child(5) { width: 4px; height: 4px; animation-delay: 1.5s; bottom: 30%; }
+
+@keyframes float {
+  0%, 100% { 
+    transform: translateY(0) scale(1); 
+    opacity: 0.3;
+  }
+  50% { 
+    transform: translateY(-30px) scale(1.8); 
+    opacity: 1;
+    box-shadow: 0 0 25px 5px rgba(255, 255, 255, 1);
+  }
+}
+
+/* Shimmer effect for any text overlay */
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.8),
+    rgba(255, 192, 203, 0.8),
+    rgba(255, 255, 255, 0.8),
+    transparent
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 5s infinite;
+  font-weight: bold;
+  text-shadow: 0 0 20px rgba(255,255,255,0.5);
+}
+
+@keyframes shimmer {
+  0% { background-position: -300% 0; }
+  100% { background-position: 300% 0; }
+}
+
+@keyframes spin-slow {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to { transform: translateX(-50%) rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Retro disco script styles - now safe because imports are at the top */
+.groove-text {
+  font-family: 'Lobster', cursive;
+  font-size: 4rem;
+  letter-spacing: -1px;
+}
+
+.retro-script {
+  font-family: 'Pacifico', cursive;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.retro-display {
+  font-family: 'Fredoka One', cursive;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
