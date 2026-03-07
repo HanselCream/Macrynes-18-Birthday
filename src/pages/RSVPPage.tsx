@@ -1,5 +1,5 @@
-import discoBallImg from "../assets/discoballimage.png"; // Disco ball
-import qrCodeImg from "../assets/qr-code.jpg"; // <-- fixed extension
+import discoBallImg from "../assets/discoballimage.png"; // path relative to this file
+import qrCodeImg from "../assets/qr-code.jpg";           // <-- fixed extension
 import { MapPin, Copy, Check, ExternalLink } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -7,6 +7,7 @@ import { toast } from "sonner";
 // ===== EDIT THESE VALUES =====
 const GOOGLE_MAPS_LINK = "https://share.google/hnE3bvLxGYLf4Anea";
 const RSVP_LINK = "https://hzdigitalinvitation20.app.n8n.cloud/form/189e822b-8fd8-4ead-9383-b3aa25ff772e";
+const QR_CODE_SRC = qrCodeImg;
 // =============================
 
 const RSVPPage = () => {
@@ -22,6 +23,7 @@ const RSVPPage = () => {
   return (
     <div className="min-h-screen pt-16">
       <section className="py-16 bg-disco-gradient sparkle-bg relative overflow-hidden min-h-screen">
+
         {/* Disco balls */}
         <img 
           src={discoBallImg} 
@@ -36,7 +38,7 @@ const RSVPPage = () => {
           style={{ width: '25px', height: '25px' }}
         />
 
-        <div className="container px-4 max-w-3xl mx-auto">
+        <div className="container px-4 max-w-3xl">
           <div className="text-center mb-12 animate-fade-in-up">
             <h1 className="font-display text-3xl md:text-5xl text-gradient-neon mb-4">
               THE DANCE FLOOR AWAITS
@@ -75,7 +77,7 @@ const RSVPPage = () => {
             {/* QR Code */}
             <div className="max-w-[220px] mx-auto mb-8">
               <div className="aspect-square rounded-lg overflow-hidden border-2 border-primary/30 glow-pink">
-                <img src={qrCodeImg} alt="RSVP QR Code" className="w-full h-full object-cover" />
+                <img src={QR_CODE_SRC} alt="RSVP QR Code" className="w-full h-full object-cover" />
               </div>
             </div>
 
