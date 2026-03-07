@@ -9,7 +9,26 @@ const sections = [
     color: "text-primary",
     glowClass: "glow-pink",
     borderColor: "border-primary/30",
-    names: Array(18).fill(""),
+    names: [
+      "Lyka",
+      "Euan Lo",
+      "Janelle Denaga",
+      "Destine",
+      "Sofia Moran",
+      "Janelle Duque",
+      "Daniella",
+      "Jude",
+      "Shani",
+      "Ola",
+      "Tinni",
+      "Aleina",
+      "Aliyah",
+      "Ate Pia",
+      "Ate Andrei",
+      "Ate Martha",
+      "Ate Gab",
+      "Ate Eloise",
+    ],
   },
   {
     title: "18 Roses",
@@ -18,7 +37,26 @@ const sections = [
     color: "text-secondary",
     glowClass: "glow-blue",
     borderColor: "border-secondary/30",
-    names: Array(18).fill(""),
+    names: [
+      "Yuan De Guzman",
+      "Paul Cobain",
+      "Ayo",
+      "Georj",
+      "Adrian",
+      "Tito Mike Galvez",
+      "Tito Jojit",
+      "Tito Gines",
+      "Tito Mok",
+      "Kuya CJ",
+      "Kyle",
+      "Kuya Hans",
+      "Tito Mike Lafuente",
+      "Tito PJ",
+      "Kuya EJ",
+      "Tito Marty",
+      "Tito Leo",
+      "Daddy Irwin",
+    ],
   },
   {
     title: "18 Bills",
@@ -27,7 +65,26 @@ const sections = [
     color: "text-gold",
     glowClass: "glow-purple",
     borderColor: "border-accent/30",
-    names: Array(18).fill(""),
+    names: [
+      "Tita May",
+      "Tita Janice",
+      "Tita Laila",
+      "--",
+      "Tita Inna",
+      "Tita Binky",
+      "Tita Emily",
+      "Ninang Cris",
+      "Tita Joye",
+      "Tita Mayet",
+      "Tita Anna",
+      "Tita Arlene",
+      "Tita Mavic",
+      "Tita Annie",
+      "Tita Chie",
+      "Auntie Babee",
+      "Tita Milyn",
+      "Tita Minnie",
+    ],
   },
 ];
 
@@ -35,7 +92,7 @@ const TraditionsPage = () => {
   return (
     <div className="min-h-screen pt-16">
       <section className="py-16 bg-disco-gradient sparkle-bg relative overflow-hidden">
-        {/* Disco balls - using your new disco ball image */}
+        {/* Disco balls */}
         <img 
           src={discoBallImg} 
           alt="Disco Ball" 
@@ -83,7 +140,7 @@ const TraditionsPage = () => {
                           {i + 1}.
                         </span>
                         <span className="flex-1 bg-muted/50 border border-border rounded-md px-3 py-1.5 text-sm font-body text-foreground min-h-[32px]">
-                          {name || "—"}
+                          {name}
                         </span>
                       </li>
                     ))}

@@ -1,35 +1,52 @@
-import React, { useEffect, useState } from 'react';
-import discoBallMain from "@/assets/discoballimage1.png"; // Updated path
+import React, { useEffect, useState } from "react";
+import discoBallMain from "@/assets/discoballimage1.png";
 
 interface DiscoBallProps {
   size?: number;
   className?: string;
-  variant?: 'main' | 'small';
-  blinkSpeed?: 'slow' | 'medium' | 'fast'; // Control blink speed
+  variant?: "main" | "small";
+  blinkSpeed?: "slow" | "medium" | "fast";
 }
 
-const DiscoBall: React.FC<DiscoBallProps> = ({ 
-  size = 40, 
-  className = '',
-  variant = 'main',
-  blinkSpeed = 'medium'
+interface Sparkle {
+  top: string;
+  left: string;
+  delay: string;
+  duration: string;
+}
+
+const DiscoBall: React.FC<DiscoBallProps> = ({
+  size = 40,
+  className = "",
+  variant = "main",
+  blinkSpeed = "medium",
 }) => {
   const [sparkleIntensity, setSparkleIntensity] = useState(1);
+  const [randomSparkles, setRandomSparkles] = useState<Sparkle[]>([]);
 
-  // Sparkle effect timing based on speed
+  // Stable light ray position (prevents zoom glitch)
+  const [lightRay] = useState(() => ({
+    x: 50 + (Math.random() * 10 - 5),
+    y: 50 + (Math.random() * 10 - 5),
+    opacity: 0.1 + Math.random() * 0.1,
+  }));
+
+  // Sparkle brightness flicker
   useEffect(() => {
     let timeout: NodeJS.Timeout;
-    
+
     const getRandomInterval = () => {
-      switch(blinkSpeed) {
-        case 'slow': return Math.random() * 400 + 300; // 300-700ms
-        case 'fast': return Math.random() * 100 + 50;  // 50-150ms
-        default: return Math.random() * 200 + 150;     // 150-350ms
+      switch (blinkSpeed) {
+        case "slow":
+          return Math.random() * 400 + 300;
+        case "fast":
+          return Math.random() * 100 + 50;
+        default:
+          return Math.random() * 200 + 150;
       }
     };
 
     const sparkle = () => {
-      // Random intensity between 0.6 and 1.2
       setSparkleIntensity(0.6 + Math.random() * 0.6);
       timeout = setTimeout(sparkle, getRandomInterval());
     };
@@ -38,41 +55,41 @@ const DiscoBall: React.FC<DiscoBallProps> = ({
     return () => clearTimeout(timeout);
   }, [blinkSpeed]);
 
-  // Additional random sparkles for more disco effect
-  const [randomSparkles, setRandomSparkles] = useState<Array<{top: string, left: string, delay: string}>>([]);
-
+  // Generate sparkle positions once
   useEffect(() => {
-    // Create 8 random sparkle positions
-    const sparkles = Array.from({ length: 8 }, () => ({
+    const sparkles: Sparkle[] = Array.from({ length: 8 }, () => ({
       top: `${Math.random() * 100}%`,
       left: `${Math.random() * 100}%`,
-      delay: `${Math.random() * 2}s`
+      delay: `${Math.random() * 2}s`,
+      duration: `${Math.random() * 1.5 + 0.8}s`,
     }));
+
     setRandomSparkles(sparkles);
   }, []);
 
   return (
-    <div 
+    <div
       className={`relative ${className}`}
-      style={{ 
-        width: `${size}px`, 
+      style={{
+        width: `${size}px`,
         height: `${size}px`,
       }}
     >
-      {/* Main disco ball image */}
-      <img 
+      {/* Disco Ball */}
+      <img
         src={discoBallMain}
-        alt="Disco Ball" 
+        alt="Disco Ball"
         className="w-full h-full object-contain relative z-10"
         style={{
-          filter: `brightness(${sparkleIntensity}) contrast(${1 + (sparkleIntensity - 0.8) * 0.5})`,
-          transition: 'filter 0.05s ease-out'
+          filter: `brightness(${sparkleIntensity}) contrast(${
+            1 + (sparkleIntensity - 0.8) * 0.5
+          })`,
+          transition: "filter 0.3s ease-out",
         }}
       />
-      
-      {/* Sparkle overlay effects */}
+
+      {/* Sparkle Effects */}
       <div className="absolute inset-0 pointer-events-none z-20">
-        {/* Random sparkle flashes */}
         {randomSparkles.map((sparkle, i) => (
           <div
             key={i}
@@ -80,24 +97,24 @@ const DiscoBall: React.FC<DiscoBallProps> = ({
             style={{
               top: sparkle.top,
               left: sparkle.left,
-              animation: `discoSparkle ${Math.random() * 1.5 + 0.8}s ease-in-out infinite`,
+              animation: `discoSparkle ${sparkle.duration} ease-in-out infinite`,
               animationDelay: sparkle.delay,
-              filter: 'blur(1px)',
-              boxShadow: '0 0 10px 2px rgba(255, 255, 255, 0.8), 0 0 20px 4px rgba(255, 215, 0, 0.4)'
+              filter: "blur(1px)",
+              boxShadow:
+                "0 0 10px 2px rgba(255,255,255,0.8), 0 0 20px 4px rgba(255,215,0,0.4)",
             }}
           />
         ))}
       </div>
 
-      {/* Light rays effect */}
-      <div 
-        className="absolute inset-0 pointer-events-none z-5"
+      {/* Light Reflection */}
+      <div
+        className="absolute inset-0 pointer-events-none"
         style={{
-          background: `radial-gradient(circle at ${50 + (Math.random() * 10 - 5)}% ${50 + (Math.random() * 10 - 5)}%, 
-                      rgba(255, 255, 255, ${0.1 + Math.random() * 0.1}) 0%, 
+          background: `radial-gradient(circle at ${lightRay.x}% ${lightRay.y}%,
+                      rgba(255,255,255,${lightRay.opacity}) 0%,
                       transparent 60%)`,
-          mixBlendMode: 'overlay',
-          animation: 'lightShift 0.3s infinite alternate'
+          mixBlendMode: "overlay",
         }}
       />
     </div>

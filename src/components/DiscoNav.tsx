@@ -40,10 +40,10 @@ const DiscoNav = () => {
         {/* Mobile toggle */}
         <button
           onClick={() => setOpen(!open)}
-          className="md:hidden text-foreground p-2"
+          className="md:hidden text-white p-2 rounded-full hover:bg-primary/20 active:scale-90 transition-all duration-150"
           aria-label="Toggle menu"
         >
-          {open ? <X size={24} /> : <Menu size={24} />}
+          {open ? <X size={28} /> : <Menu size={28} />}
         </button>
       </div>
 
